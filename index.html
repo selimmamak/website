@@ -1,16 +1,15 @@
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
-  <script>document.documentElement.classList.add('js');</script>
   <meta charset="utf-8" />
-  <title>Selim Mamak | Computer Engineer</title>
+  <title>Selim Mamak | Computer Engineering at UIUC</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Selim Mamak is a Computer Engineering student at UIUC focused on AI, machine learning, and systems. Currently at cliexa; previously Microsoft, EY, and Vestel." />
+  <meta name="description" content="Selim Mamak is a computer engineering student at UIUC. He studies wearable data at SAINT Lab and has worked on clinical software at cliexa and forecasting models at Microsoft." />
   <meta name="theme-color" content="#FBFAF7" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Selim Mamak | Computer Engineer" />
-  <meta property="og:description" content="Engineer focused on AI, machine learning, and systems. UIUC Grainger Engineering, Honors. Currently at cliexa; previously Microsoft, EY, and Vestel." />
+  <meta property="og:title" content="Selim Mamak | Computer Engineering at UIUC" />
+  <meta property="og:description" content="Selim Mamak is a computer engineering student at UIUC. He studies wearable data at SAINT Lab and has worked on clinical software at cliexa and forecasting models at Microsoft." />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://selimmamak.github.io/website/" />
   <meta property="og:image" content="https://selimmamak.github.io/website/images/logo.jpg" />
@@ -37,12 +36,10 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --paper: #FBFAF7;
-      --bg-0: #FBFAF7;
-      --bg-1: #FFFFFF;
       --bg-2: #F1EEE7;
       --ink: #16181D;
       --text-dim: #4A4F58;
-      --text-mute: #6B7178;
+      --text-mute: #555D68;
       --border: #E5E2DA;
       --border-strong: #D2CEC4;
       --accent: #1B4DDB;
@@ -50,21 +47,15 @@
       --accent-soft: rgba(27, 77, 219, 0.08);
       --accent-line: rgba(27, 77, 219, 0.22);
       --paper-edge: rgba(255, 255, 255, 0.7);
-      --warm-wash-1: rgba(27, 77, 219, 0.05);
-      --warm-wash-2: rgba(20, 24, 30, 0.03);
       --selection: rgba(27, 77, 219, 0.18);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
       --accent-2: #07B6D4;
-      --accent-3: #6D5DF6;
       --grad-accent: linear-gradient(110deg, var(--accent) 0%, #3F6BE6 42%, var(--accent-2) 100%);
     }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 60px; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--paper);
       color: var(--ink);
-      overflow-x: hidden;
       min-height: 100vh;
       line-height: 1.7;
       font-size: 16px;
@@ -83,28 +74,18 @@
     .bg-layers {
       position: fixed; inset: 0; z-index: -2;
       background:
-        radial-gradient(ellipse 70% 45% at 50% -8%, var(--warm-wash-1), transparent 60%),
-        radial-gradient(ellipse 55% 45% at 92% 48%, var(--warm-wash-2), transparent 70%),
+        radial-gradient(45% 56% at 14% 15%, rgba(27, 77, 219, 0.08), transparent 70%),
+        radial-gradient(45% 48% at 84% 25%, rgba(7, 182, 212, 0.09), transparent 70%),
+        radial-gradient(45% 46% at 78% 82%, rgba(109, 93, 246, 0.07), transparent 70%),
         var(--paper);
     }
     .grid-bg {
       position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image:
-        linear-gradient(rgba(229, 226, 218, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(229, 226, 218, 0.08) 1px, transparent 1px);
-      background-size: 88px 88px;
+        linear-gradient(rgba(27, 77, 219, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 77, 219, 0.045) 1px, transparent 1px);
+      background-size: 72px 72px;
       mask-image: radial-gradient(ellipse at 50% 35%, #000 35%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 35%, transparent 78%);
-    }
-    .mouse-glow {
-      position: fixed; pointer-events: none; z-index: -1;
-      width: 460px; height: 460px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-soft), transparent 65%);
-      transform: translate(-50%, -50%);
-      filter: blur(28px);
-      transition: opacity 0.3s ease;
-      opacity: 0;
     }
     /* ============== LAYOUT ============== */
     .wrapper { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; position: relative; z-index: 1; }
@@ -139,6 +120,7 @@
       background: var(--accent);
       border-radius: 0;
     }
+    .menu-toggle { display: none; }
     .navlinks { display: flex; gap: 0.1rem; flex-wrap: nowrap; }
     .navlinks a {
       position: relative;
@@ -160,22 +142,22 @@
       transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .navlinks a:hover { color: var(--ink); }
-    .navlinks a.active { color: var(--accent); }
-    .navlinks a.active::after { transform: scaleX(1); }
+    .navlinks a[aria-current="location"] { color: var(--accent); }
+    .navlinks a[aria-current="location"]::after { transform: scaleX(1); }
 
     .nav-progress {
       position: absolute;
       left: 0; bottom: 0;
       height: 2px;
       width: 0%;
-      background: var(--accent);
+      background: var(--grad-accent);
       z-index: 51;
       transition: width 0.08s linear;
     }
 
     /* ============== HERO ============== */
-    .hero { padding-top: 6rem; padding-bottom: 3rem; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 4rem; align-items: start; }
+    .hero { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 28%; gap: 6%; align-items: center; }
 
     .hero .eyebrow {
       display: inline-flex; align-items: center; gap: 0.55rem;
@@ -196,18 +178,18 @@
       flex-shrink: 0;
     }
 
-    .hero h1 {
+    .hero h1, .discipline {
       font-family: 'Fraunces', serif;
       font-size: clamp(2.9rem, 6vw, 4.6rem);
       font-weight: 500;
       letter-spacing: -0.02em;
       line-height: 1.02;
-      margin-bottom: 1.25rem;
       color: var(--ink);
     }
-    .hero h1 .accent {
+    .discipline {
       color: var(--accent);
-      font-size: 0.9em;
+      font-size: clamp(2rem, 4.9vw, 3.65rem);
+      margin: 0.28rem 0 1.35rem;
     }
     .hero .role {
       font-size: 1.1rem;
@@ -217,6 +199,14 @@
       max-width: 52ch;
       margin-bottom: 1.75rem;
     }
+    .role a, .foot-grid p a {
+      text-decoration: underline;
+      text-decoration-color: var(--accent-line);
+      text-underline-offset: 0.18em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .role a:hover, .foot-grid p a:hover { text-decoration-color: currentColor; }
     .hero .meta {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.8rem;
@@ -235,7 +225,7 @@
     .hero-cta { display: flex; gap: 0.7rem; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.7rem 1.25rem;
+      padding: 0.7rem 1rem;
       font-size: 0.9rem;
       font-weight: 500;
       border-radius: 8px;
@@ -245,6 +235,7 @@
     }
     .btn-primary {
       background: var(--accent);
+      box-shadow: 0 8px 24px -10px rgba(27, 77, 219, 0.5);
       color: #FFFFFF;
     }
     .btn-primary:hover { background: var(--accent-press); transform: translateY(-1px); }
@@ -281,7 +272,7 @@
       position: absolute;
       top: -1px; left: 0; right: 0;
       height: 2px;
-      background: var(--accent);
+      background: var(--grad-accent);
       border-radius: 14px 14px 0 0;
     }
     .portrait-bracket {
@@ -321,154 +312,22 @@
       color: var(--text-mute);
     }
 
-    /* ============== NOW TICKER ============== */
-    .now-wrap {
-      margin-top: 3.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-    .now-line {
-      display: flex; align-items: center; gap: 0.85rem;
-      width: 100%;
-      min-height: 52px;
-      padding: 0.85rem 2.5rem 0.85rem 1.35rem;
-      background: #FFFFFF;
-      border: 1px solid var(--accent-line);
-      border-radius: 12px;
-      box-shadow: inset 0 1px 0 var(--paper-edge);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
-      position: relative;
-    }
-    .now-line::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(120deg, transparent 35%, var(--accent-soft) 50%, transparent 65%);
-      background-size: 200% 100%;
-      animation: shimmer 6s linear infinite;
-      pointer-events: none;
-      opacity: 0.7;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .now-status {
-      display: inline-flex; align-items: flex-end; gap: 2px;
-      height: 14px;
-      position: relative; z-index: 1;
-      flex-shrink: 0;
-    }
-    .now-bar {
-      width: 3px;
-      background: var(--accent);
-      border-radius: 2px;
-      animation: eq 1s ease-in-out infinite;
-    }
-    .now-bar:nth-child(1) { animation-delay: 0s; }
-    .now-bar:nth-child(2) { animation-delay: -0.25s; }
-    .now-bar:nth-child(3) { animation-delay: -0.55s; }
-    .now-bar:nth-child(4) { animation-delay: -0.4s; }
-    @keyframes eq {
-      0%, 100% { height: 3px; opacity: 0.5; }
-      50% { height: 14px; opacity: 1; }
-    }
-
-    .now-divider {
-      width: 1px; height: 16px;
-      background: var(--border-strong);
-      position: relative; z-index: 1;
-      flex-shrink: 0;
-    }
-    .now-icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 18px; height: 18px;
-      color: var(--accent);
-      font-size: 0.88rem;
-      position: relative; z-index: 1;
-      flex-shrink: 0;
-      transition: transform 0.3s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.25s ease;
-    }
-    .now-icon.swap { transform: rotate(180deg) scale(0.2); opacity: 0; }
-    .now-prefix {
-      color: var(--text-mute);
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      position: relative; z-index: 1;
-      flex-shrink: 0;
-    }
-    .now-rotate {
-      position: relative; z-index: 1;
-      font-weight: 500;
-      color: var(--accent);
-      min-width: 48ch;
-      white-space: nowrap;
-    }
-    .now-rotate::after {
-      content: '';
-      display: inline-block;
-      width: 2px; height: 0.95em;
-      margin-left: 3px;
-      vertical-align: text-bottom;
-      background: var(--accent);
-      animation: blink 0.9s step-end infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    /* ============== SECTION HEAD + FOLIO WATERMARK ============== */
-    section.block { position: relative; padding: 6rem 0; border-top: 1px solid var(--border); }
-    section.block[data-num]::before {
-      content: attr(data-num);
-      position: absolute;
-      top: 3.5rem; right: -1.5rem;
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: clamp(8rem, 16vw, 14rem);
-      line-height: 1;
-      letter-spacing: -0.04em;
-      color: var(--accent);
-      opacity: 0.05;
-      font-variant-numeric: tabular-nums;
-      pointer-events: none;
-      z-index: 0;
-      user-select: none;
-      transform: translateY(var(--py, 0px));
-      will-change: transform;
-    }
-    section.block > * { position: relative; z-index: 1; }
-
-    .section-head { margin-bottom: 2.75rem; }
-    .section-head .label {
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      margin-bottom: 0.75rem;
-    }
-    .section-head .label::before {
-      content: '';
-      width: 24px; height: 1px;
-      background: var(--accent);
-    }
-    .section-head h2 {
+    /* ============== SECTIONS ============== */
+    section.block { padding-block: 3.75rem; border-top: 1px solid var(--border-strong); }
+    .block h2 {
       font-family: 'Fraunces', serif;
       font-size: clamp(1.85rem, 3.2vw, 2.4rem);
       font-weight: 500;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin-bottom: 1.75rem;
     }
-    .section-head p {
-      color: var(--text-dim);
-      margin-top: 0.5rem;
-      font-size: 1rem;
-      max-width: 68ch;
+    .block h2::before {
+      content: '';
+      display: block;
+      width: 2.5rem; height: 3px;
+      background: var(--grad-accent);
+      margin-bottom: 0.85rem;
     }
 
     /* ============== CARDS ============== */
@@ -534,7 +393,18 @@
       font-size: 0.8rem; font-weight: 500; color: var(--accent); margin-bottom: 0.85rem;
     }
     .edu-card p { color: var(--text-dim); font-size: 1rem; line-height: 1.7; }
-    .edu-card p strong { color: var(--ink); font-weight: 600; }
+    .courses { margin-top: 0.6rem; font-size: 0.9rem; }
+    .courses summary { color: var(--accent); cursor: pointer; font-weight: 500; width: fit-content; padding-block: 0.2rem; }
+    .courses ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 0.6rem 1.5rem;
+      margin-top: 0.7rem;
+      list-style: none;
+      color: var(--text-dim);
+    }
+    .courses li { display: flex; gap: 0.5rem; }
+    .courses span { flex: 0 0 4rem; font: 0.8rem/1.9 'JetBrains Mono', monospace; color: var(--ink); }
 
     /* ============== TIMELINE ============== */
     .timeline { position: relative; padding-left: 1.75rem; }
@@ -552,7 +422,8 @@
       border: 2px solid var(--accent);
       border-radius: 0;
     }
-    .tl-item.current::before { background: var(--accent); }
+    .tl-item.current::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .tl-item:last-child { margin-bottom: 0; }
 
     .exp-card { display: grid; grid-template-columns: 1fr 64px; gap: 1.5rem; align-items: flex-start; }
     .exp-card .head { margin-bottom: 0.4rem; }
@@ -569,7 +440,7 @@
       margin: 0.6rem 0 0.85rem;
     }
     .exp-card .date.current { color: var(--accent); background: var(--accent-soft); }
-    .exp-card p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; }
+    .exp-card p { color: var(--text-dim); font-size: 1rem; line-height: 1.65; }
     .exp-card .logo-box {
       width: 64px; height: 64px;
       display: flex; align-items: center; justify-content: center;
@@ -593,7 +464,7 @@
       position: relative;
       padding-left: 1.4rem;
       color: var(--ink);
-      font-size: 0.94rem;
+      font-size: 0.97rem;
       font-weight: 400;
       line-height: 1.6;
     }
@@ -605,7 +476,7 @@
       background: var(--accent);
       border-radius: 0;
     }
-    .highlights li strong { color: var(--accent); font-weight: 600; }
+    .exp-card strong { color: var(--ink); font-weight: 600; }
 
     /* tech stack tags inside experience */
     .tech-row {
@@ -625,7 +496,7 @@
     /* ============== HONORS ============== */
     .honors-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 1.25rem;
     }
     .honor-card {
@@ -658,11 +529,11 @@
     }
 
     /* ============== SKILLS ============== */
-    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
     .skill-group { padding: 1.5rem; }
     .skill-group h3 {
       font-size: 0.78rem; font-weight: 500;
-      letter-spacing: 0.14em; text-transform: uppercase;
+      letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 1rem;
       font-family: 'JetBrains Mono', monospace;
@@ -676,12 +547,6 @@
       background: var(--bg-2);
       border: 1px solid var(--border);
       border-radius: 6px;
-      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-    .chip:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-soft);
     }
 
     /* ============== FOOTER ============== */
@@ -725,209 +590,114 @@
       color: var(--accent);
       font-size: 1rem;
       cursor: pointer;
-      opacity: 0; pointer-events: none;
+      opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
       box-shadow: 0 6px 20px -8px rgba(20, 24, 30, 0.18);
       z-index: 40;
     }
-    .to-top.visible { opacity: 1; pointer-events: auto; }
+    .to-top.visible { opacity: 1; visibility: visible; pointer-events: auto; }
     .to-top:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); transform: translateY(-2px); }
 
-    /* ============== REVEAL (scroll) ============== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      filter: blur(8px);
-      transition:
-        opacity 0.7s var(--ease-out),
-        transform 0.85s var(--ease-out),
-        filter 0.7s var(--ease-out);
-      will-change: opacity, transform;
-    }
-    .reveal.visible { opacity: 1; transform: none; filter: blur(0); }
-    /* If the inline head script never ran, JS is unavailable: show everything. */
-    html:not(.js) .reveal { opacity: 1; transform: none; filter: none; }
-
-    /* ============== HERO LOAD SEQUENCE ============== */
-    @keyframes heroRise {
-      from { opacity: 0; transform: translateY(28px); filter: blur(10px); }
-      to   { opacity: 1; transform: none;            filter: blur(0); }
-    }
-    @keyframes plateRise {
-      from { opacity: 0; transform: translateY(34px) scale(0.985); }
-      to   { opacity: 1; transform: none; }
-    }
-    html.js .hero .eyebrow,
-    html.js .hero h1,
-    html.js .hero .role,
-    html.js .hero .meta,
-    html.js .hero .hero-cta,
-    html.js .hero .portrait-wrap { opacity: 0; }
-    html.js body.loaded .hero .eyebrow    { animation: heroRise 0.8s var(--ease-out) 0.05s both; }
-    html.js body.loaded .hero h1          { animation: heroRise 0.95s var(--ease-out) 0.12s both; }
-    html.js body.loaded .hero .role       { animation: heroRise 0.85s var(--ease-out) 0.24s both; }
-    html.js body.loaded .hero .meta       { animation: heroRise 0.85s var(--ease-out) 0.34s both; }
-    html.js body.loaded .hero .hero-cta   { animation: heroRise 0.85s var(--ease-out) 0.42s both; }
-    html.js body.loaded .hero .portrait-wrap { animation: plateRise 1.05s var(--ease-out) 0.2s both; }
-
-    /* ============== FUTURISTIC LIGHT LAYER ============== */
-    .bg-layers {
-      background:
-        radial-gradient(38% 30% at 16% 10%, rgba(27, 77, 219, 0.10), transparent 60%),
-        radial-gradient(34% 28% at 86% 16%, rgba(7, 182, 212, 0.10), transparent 62%),
-        radial-gradient(42% 38% at 78% 82%, rgba(109, 93, 246, 0.08), transparent 64%),
-        var(--paper);
-    }
-    .bg-layers::before {
-      content: '';
-      position: absolute; inset: -25%;
-      background:
-        radial-gradient(28% 28% at 30% 38%, rgba(7, 182, 212, 0.12), transparent 60%),
-        radial-gradient(26% 26% at 68% 62%, rgba(27, 77, 219, 0.12), transparent 60%);
-      filter: blur(50px);
-      animation: aurora 24s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-    @keyframes aurora {
-      from { transform: translate3d(-3%, -2%, 0) scale(1); }
-      to   { transform: translate3d(3%, 4%, 0) scale(1.14); }
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(rgba(27, 77, 219, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27, 77, 219, 0.05) 1px, transparent 1px);
-      background-size: 72px 72px;
-    }
-
-    .hero h1 .accent {
-      background: linear-gradient(110deg, var(--accent) 0%, #3F6BE6 42%, #0E7490 100%);
-      background-size: 220% 100%;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent; color: transparent;
-      animation: sheen 9s ease-in-out infinite;
-    }
-    @keyframes sheen {
-      0%, 100% { background-position: 0% 0; }
-      50% { background-position: 100% 0; }
-    }
-
-    .btn-primary {
-      background: var(--grad-accent);
-      background-size: 180% 100%;
-      box-shadow: 0 8px 24px -10px rgba(27, 77, 219, 0.55);
-      transition: background-position 0.5s var(--ease-out), box-shadow 0.25s ease, transform 0.18s ease;
-    }
-    .btn-primary:hover {
-      background-position: 100% 0;
-      transform: translateY(-1px);
-      box-shadow: 0 12px 30px -10px rgba(7, 182, 212, 0.55);
-    }
-
-    .section-head .label::before { background: var(--grad-accent); width: 26px; height: 2px; }
-
-    .card::after { background: var(--grad-accent); width: 2px; }
-    .card:hover {
-      border-color: var(--accent-line);
-      box-shadow: 0 20px 44px -26px rgba(27, 77, 219, 0.30), inset 0 1px 0 var(--paper-edge);
-    }
-
-    .portrait-plate::before { background: var(--grad-accent); }
-    .portrait-bracket { box-shadow: -2px -2px 14px -2px rgba(7, 182, 212, 0.55); }
-    .portrait-frame::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.30) 50%, transparent 58%);
-      background-size: 250% 250%;
-      animation: scanSheen 7.5s ease-in-out infinite;
-      pointer-events: none; mix-blend-mode: screen;
-      z-index: 2;
-    }
-    @keyframes scanSheen {
-      0% { background-position: 130% 0; opacity: 0; }
-      42% { opacity: 0.9; }
-      60% { opacity: 0.9; }
-      100% { background-position: -30% 0; opacity: 0; }
-    }
-
-    .now-line {
-      border: 1px solid transparent;
-      background:
-        linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-        var(--grad-accent) border-box;
-    }
-    .tl-item.current::before {
-      box-shadow: 0 0 0 4px rgba(27, 77, 219, 0.12), 0 0 14px 1px rgba(7, 182, 212, 0.6);
-    }
-    .nav-progress {
-      background: var(--grad-accent);
-      box-shadow: 0 0 10px rgba(7, 182, 212, 0.6);
-    }
-
     /* ============== RESPONSIVE ============== */
-    @media (max-width: 820px) {
-      html { scroll-padding-top: 4.5rem; }
-      .wrapper { padding: 0 1.25rem; }
-      nav.topbar .inner { padding: 0.7rem 1.25rem; flex-direction: column; gap: 0.5rem; min-height: 0; }
-      .navlinks { justify-content: center; flex-wrap: wrap; gap: 0; font-size: 0.82rem; }
-      .navlinks a { padding: 0.4rem 0.55rem; font-size: 0.82rem; }
-      .navlinks a::after { left: 0.55rem; right: 0.55rem; bottom: 0.2rem; }
-      .hero { padding-top: 3rem; padding-bottom: 2.5rem; }
-      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .portrait-wrap { order: -1; max-width: 240px; margin: 0 auto; }
-      .portrait-back { transform: translate(10px, 12px); }
-      .portrait-wrap:hover .portrait-back { transform: translate(10px, 12px); }
-      .hero h1 { font-size: clamp(2.6rem, 9vw, 3rem); }
-      .hero .meta { gap: 0.5rem 0; }
-      .now-wrap { margin-top: 2.5rem; padding-top: 1.5rem; }
-      .now-line { flex-wrap: wrap; padding: 0.85rem 1.1rem; min-height: 0; }
-      .now-rotate { min-width: 100%; white-space: normal; flex-basis: 100%; min-height: 3.4em; }
-      section.block { padding: 4rem 0; }
-      section.block[data-num]::before { font-size: clamp(6rem, 22vw, 9rem); right: -0.5rem; top: 2rem; }
-      .edu-card { grid-template-columns: 70px 1fr; gap: 1rem; }
-      .edu-card .logo-box { width: 70px; height: 70px; }
-      .exp-card { grid-template-columns: 1fr; gap: 1rem; }
-      .exp-card .logo-box { width: 56px; height: 56px; }
-      .exp-logos { flex-direction: row; }
-      .foot-grid { grid-template-columns: 1fr; }
-      .social-icons { justify-content: flex-start; }
-      .timeline { padding-left: 1.5rem; }
-      .tl-item::before { left: -1.5rem; }
+    @media (max-width: 1180px) {
+      .to-top { display: none; }
     }
-    @media (max-width: 480px) {
-      .edu-card { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .wrapper, nav.topbar .inner { padding-inline: 1.6rem; }
+      .navlinks a { padding-inline: 0.6rem; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 30%; gap: 4%; }
+      .btn { padding-inline: 0.8rem; }
+      .hero-cta { gap: 0.55rem; }
+      .hero .meta span { padding-inline: 0.75rem; }
+      .hero .role { font-size: 1rem; }
+      .portrait-plate { padding: 12px; }
+      .portrait-cap { font-size: 0.63rem; }
+    }
+    @media (max-width: 820px) {
+      .wrapper, nav.topbar .inner { padding-inline: 1.25rem; }
+      nav.topbar .inner { flex-wrap: wrap; gap: 0; }
+      .navlinks { flex-wrap: wrap; }
+      .navlinks a { padding: 0.55rem; font-size: 0.85rem; }
+      .navlinks a::after { left: 0.55rem; right: 0.55rem; }
+      .topbar.compact .menu-toggle {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        min-height: 44px; padding: 0 0.25rem; border: 0; background: none;
+        font: 500 0.9rem 'Inter', sans-serif;
+        color: var(--ink); cursor: pointer;
+      }
+      .menu-toggle i { color: var(--accent); font-size: 0.7rem; }
+      .menu-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+      .topbar.compact .navlinks {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        padding: 0.5rem 1.25rem 1rem; background: var(--paper);
+        max-height: calc(100dvh - 60px); overflow-y: auto;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 14px 22px -18px rgba(20, 24, 30, 0.3);
+      }
+      .topbar.compact .menu-toggle[aria-expanded="true"] + .navlinks {
+        display: grid; grid-template-columns: 1fr 1fr;
+      }
+      .navlinks a { padding-block: 0.75rem; }
+      .hero { padding-block: 2.75rem; }
+      .hero-cta { display: grid; grid-template-columns: 1fr 1fr; max-width: 23rem; }
+      .hero-cta .btn { justify-content: center; }
+      .hero .meta { row-gap: 0.5rem; margin-bottom: 1.5rem; }
+      .hero .meta span { padding-inline: 0.6rem; }
+      .portrait-back { transform: translate(7px, 9px); }
+      .portrait-cap { font-size: 0.6rem; letter-spacing: 0; }
+      section.block { padding-block: 2.75rem; }
+      .edu-card { grid-template-columns: 64px 1fr; gap: 1rem; }
       .edu-card .logo-box { width: 64px; height: 64px; }
+      .timeline { padding-left: 1.25rem; }
+      .tl-item::before { left: -1.25rem; }
+      .foot-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      footer.foot { padding-top: 3rem; }
+    }
+    @media (max-width: 680px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 29%; gap: 0 1rem; }
+      .intro { display: contents; }
+      .intro > * { grid-column: 1 / -1; }
+      .hero h1 { grid-column: 1; font-size: clamp(3rem, 12vw, 4.2rem); }
+      .hero .eyebrow { width: fit-content; font-size: 0.7rem; margin-bottom: 1.4rem; }
+      .portrait-wrap { grid-row: 2; grid-column: 2; max-width: 128px; margin-right: 6px; }
+      .portrait-plate { padding: 6px; border-radius: 9px; }
+      .portrait-back { border-radius: 9px; transform: translate(5px, 6px); }
+      .portrait-cap, .portrait-bracket { display: none; }
+      .discipline { font-size: clamp(1.6rem, 8vw, 2.65rem); margin: 1.25rem 0 1rem; }
+      .hero .role { margin-bottom: 1rem; }
+      .hero .meta { font-size: 0.72rem; column-gap: 0.85rem; }
+      .hero .meta span { padding: 0; border: 0; gap: 0.3rem; }
+      .hero-cta { max-width: none; }
+      .card { padding: 1.25rem; }
+      .block h2 { margin-bottom: 1.4rem; }
+      .timeline { padding-left: 0; }
+      .timeline::before, .tl-item::before { display: none; }
+      .exp-card, .edu-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .exp-card > .logo-box, .exp-logos { grid-row: 1; }
+      .exp-card .logo-box, .edu-card .logo-box { width: 48px; height: 48px; padding: 6px; }
+      .exp-logos { flex-direction: row; }
+      .exp-card h3, .edu-card h3 { font-size: 1.08rem; }
+      .highlights li { padding-left: 1rem; }
+      .hero-cta .btn { font-size: 0.86rem; padding-inline: 0.35rem; }
+      .foot-grid p a { overflow-wrap: anywhere; }
     }
     @media (max-width: 380px) {
-      .hero h1 { font-size: 2.35rem; }
+      .hero .eyebrow { padding: 0.4rem 0.55rem; font-size: 0.65rem; }
+      .hero .meta span:last-child { display: none; }
     }
-
-    /* ============== REDUCED MOTION ============== */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-      .navlinks a.active::after { transform: scaleX(1); }
-      .nav-progress { transition: none; }
-      .reveal { opacity: 1; transform: none; filter: none; }
-      html.js .hero .eyebrow, html.js .hero h1, html.js .hero .role,
-      html.js .hero .meta, html.js .hero .hero-cta, html.js .hero .portrait-wrap { opacity: 1; animation: none; }
-      section.block[data-num]::before { transform: none; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
       .portrait-plate:hover .portrait-frame img { transform: none; }
-      .now-rotate::after { display: none; }
-      .mouse-glow { display: none; }
     }
 
     /* ============== PRINT ============== */
     @media print {
-      .bg-layers, .grid-bg, .mouse-glow, nav.topbar, .to-top, .hero-cta, .social-icons, .now-wrap { display: none !important; }
-      section.block[data-num]::before { display: none !important; }
+      .bg-layers, .grid-bg, nav.topbar, .to-top, .hero-cta, .social-icons { display: none !important; }
       body { background: #ffffff; color: #16181D; font-size: 11pt; line-height: 1.45; }
       .wrapper { max-width: 100%; padding: 0; }
       .hero { padding: 0 0 1rem; }
-      .hero h1, .hero h1 .accent { color: #16181D !important; -webkit-text-fill-color: #16181D !important; background: none !important; }
+      .hero h1, .discipline { color: #16181D !important; -webkit-text-fill-color: #16181D !important; background: none !important; }
       .card { background: #fff; border: 1px solid #ccc; box-shadow: none; }
       .card::before, .card::after { display: none !important; }
       .chip, .tech { border: 1px solid #ccc; background: #f5f5f5; color: #16181D; }
@@ -935,7 +705,8 @@
       .portrait-back { display: none; }
       .portrait-plate { box-shadow: none; border: 1px solid #ccc; }
       a { color: #1B4DDB; text-decoration: none; }
-      section.block { padding: 1rem 0; page-break-inside: avoid; border-top: 1px solid #ddd; }
+      section.block { padding: 1rem 0; border-top: 1px solid #ddd; }
+      .card { break-inside: avoid; }
     }
   </style>
   <script type="application/ld+json">
@@ -947,8 +718,8 @@
     "image": "https://selimmamak.github.io/website/images/logo.jpg",
     "email": "mailto:selimmamak1@gmail.com",
     "telephone": "+1-217-417-8170",
-    "description": "UIUC Computer Engineering 2027 building production LLM and machine learning systems.",
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
+    "description": "Selim Mamak is a computer engineering student at UIUC. He studies wearable data at SAINT Lab and has worked on clinical software at cliexa and forecasting models at Microsoft.",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign" },
     "knowsLanguage": ["en", "fr", "tr"],
     "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Large Language Models", "Software Engineering", "Computer Systems", "Digital Systems Design"],
     "sameAs": [
@@ -958,20 +729,22 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
 
   <div class="bg-layers"></div>
   <div class="grid-bg"></div>
-  <div class="mouse-glow" id="mouseGlow"></div>
 
   <!-- NAV -->
-  <nav class="topbar">
+  <nav class="topbar" aria-label="Main">
     <div class="inner">
       <a href="#top" class="brand"><span class="dot"></span> selim.mamak</a>
-      <div class="navlinks">
-        <a href="#education" class="active">Education</a>
+      <button type="button" class="menu-toggle" aria-controls="navlinks" aria-expanded="false">
+        Menu <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="navlinks" id="navlinks">
+        <a href="#education">Education</a>
         <a href="#research">Research</a>
-        <a href="#work">Experience</a>
+        <a href="#work">Work</a>
         <a href="#leadership">Leadership</a>
         <a href="#honors">Honors</a>
         <a href="#skills">Skills</a>
@@ -982,26 +755,27 @@
   </nav>
 
   <!-- HERO -->
-  <header id="top" class="hero wrapper">
+  <header class="hero wrapper">
     <div class="hero-grid">
-      <div>
-        <div class="eyebrow"><span class="pulse"></span> Open to 2027 new grad roles</div>
-        <h1>Selim Mamak<br /><span class="accent">Computer Engineer</span></h1>
+      <div class="intro">
+        <div class="eyebrow"><span class="pulse"></span> Open to full-time roles in 2027</div>
+        <h1>Selim Mamak</h1>
+        <p class="discipline">Computer Engineering</p>
         <p class="role">
-          Engineer focused on artificial intelligence, machine learning, and systems,
-          building intelligent and scalable software backed by strong foundations in hardware and analytics.
+          I’m a senior at UIUC and a researcher at <a href="#research">SAINT Lab</a>, where I study daily activity patterns using Fitbit data.
+          During my internships, I built tools to draft clinical notes at <a href="#work">cliexa</a> and trained financial forecasting models at Microsoft.
         </p>
         <div class="meta">
-          <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> UIUC Grainger Engineering</span>
+          <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> UIUC · May 2027</span>
           <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chicago, IL</span>
           <span><i class="fa-solid fa-language" aria-hidden="true"></i> EN · FR · TR</span>
         </div>
         <div class="hero-cta">
-          <a href="assets/Selim-Mamak-Resume.pdf?v=20261029" target="_blank" rel="noopener" class="btn btn-primary">
-            <i class="fa-solid fa-file-lines" aria-hidden="true"></i> View Resume
+          <a href="assets/Selim-Mamak-Resume.pdf?v=c5cc3ab3" target="_blank" rel="noopener" class="btn btn-primary">
+            <i class="fa-solid fa-file-lines" aria-hidden="true"></i> View Résumé
           </a>
-          <a href="#work" class="btn btn-ghost">
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> View Experience
+          <a href="https://github.com/selimmamak" target="_blank" rel="noopener" class="btn btn-ghost">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
           </a>
           <a href="https://www.linkedin.com/in/selim-mamak/" target="_blank" rel="noopener" class="btn btn-ghost">
             <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
@@ -1025,52 +799,46 @@
         </div>
       </div>
     </div>
-
-    <div class="now-wrap reveal">
-      <div class="now-line">
-        <span class="now-status" aria-hidden="true">
-          <span class="now-bar"></span>
-          <span class="now-bar"></span>
-          <span class="now-bar"></span>
-          <span class="now-bar"></span>
-        </span>
-        <span class="now-divider"></span>
-        <span class="now-icon" id="nowIcon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-        <span class="now-prefix">Currently</span>
-        <span class="now-rotate" id="nowRotate">building intelligent systems</span>
-      </div>
-    </div>
   </header>
 
   <main class="wrapper">
 
     <!-- EDUCATION -->
     <section id="education" class="block">
-      <div class="section-head reveal">
-        <span class="label">EDUCATION</span>
-        <h2>Academic Background</h2>
-      </div>
+      <h2>Education</h2>
 
       <div class="edu-grid">
-        <article class="card edu-card reveal">
-          <div class="logo-box"><img src="images/uiuc.png" alt="UIUC Logo" width="170" height="173" loading="lazy" decoding="async" /></div>
+        <article class="card edu-card">
+          <div class="logo-box"><img src="images/uiuc.png" alt="" width="170" height="173" loading="lazy" decoding="async" /></div>
           <div>
             <h3>University of Illinois Urbana-Champaign</h3>
-            <div class="sub">B.S. Computer Engineering · Minor in Business · Honors</div>
-            <p>
-              Pursuing a <strong>B.S. in Computer Engineering</strong> at the Grainger College of Engineering, paired with a <strong>Minor in Business</strong> and Honors recognition, a deliberate combination that lets me work at the intersection of engineering and business. My focus is on artificial intelligence, machine learning, and data-driven systems, built on a strong foundation in computer systems, software engineering, and applied mathematics. Key coursework includes <strong>Senior Design Laboratory (ECE 445)</strong>, <strong>Computer Systems Engineering (ECE 391)</strong>, <strong>Digital Systems Laboratory (ECE 385)</strong>, <strong>Data Structures (CS 225)</strong>, <strong>Artificial Intelligence (ECE 448)</strong>, <strong>Applied Machine Learning (CS 441)</strong>, and <strong>Interactive Computer Graphics (CS 418)</strong>, alongside <strong>Database Systems (CS 411)</strong>, <strong>Computer Systems and Programming (ECE 220)</strong>, <strong>Signal Processing (ECE 210)</strong>, and <strong>Discrete Structures (CS 173)</strong>.
-            </p>
+            <div class="sub">B.S. in Computer Engineering · Minor in Business · Expected May 2027</div>
+            <p>Grainger College of Engineering · James Scholar · Dean’s List</p>
+            <details class="courses">
+              <summary>Selected coursework</summary>
+              <ul>
+                <li><span>ECE 445</span> Senior Design Project Lab</li>
+                <li><span>ECE 448</span> Artificial Intelligence</li>
+                <li><span>ECE 391</span> Computer Systems Engineering</li>
+                <li><span>CS 441</span> Applied Machine Learning</li>
+                <li><span>ECE 385</span> Digital Systems Laboratory</li>
+                <li><span>CS 418</span> Interactive Computer Graphics</li>
+                <li><span>ECE 220</span> Computer Systems &amp; Programming</li>
+                <li><span>CS 411</span> Database Systems</li>
+                <li><span>ECE 210</span> Analog Signal Processing</li>
+                <li><span>CS 225</span> Data Structures</li>
+                <li><span>CS 173</span> Discrete Structures</li>
+              </ul>
+            </details>
           </div>
         </article>
 
-        <article class="card edu-card reveal">
-          <div class="logo-box"><img src="images/sj.png" alt="Saint-Joseph Logo" width="160" height="160" loading="lazy" decoding="async" /></div>
+        <article class="card edu-card">
+          <div class="logo-box"><img src="images/sj.png" alt="" width="160" height="160" loading="lazy" decoding="async" /></div>
           <div>
             <h3>Saint-Joseph Private French High School</h3>
-            <div class="sub">Bilingual STEM Curriculum · Istanbul, Turkey</div>
-            <p>
-              Completed high school at Saint Joseph Private French High School, a highly selective and academically rigorous institution with a <strong>bilingual French and English</strong> environment. Followed an intensive <strong>STEM curriculum</strong> emphasizing mathematics, science, and analytical reasoning, and developed early technical skills through competitive mathematics, coding, and problem solving. Earned a place on the <strong>Saint Joseph Honor Board</strong>, received the <strong>AP Scholar with Distinction</strong> award, and represented the school in <strong>national academic competitions</strong>. Held leadership roles as <strong>Class President</strong> and <strong>Vice President of the English Model United Nations Club</strong>.
-            </p>
+            <div class="sub">Istanbul, Turkey</div>
+            <p>I represented Saint-Joseph in national math competitions and served as class president and vice president of the English Model United Nations club.</p>
           </div>
         </article>
       </div>
@@ -1078,31 +846,31 @@
 
     <!-- RESEARCH -->
     <section id="research" class="block">
-      <div class="section-head reveal">
-        <span class="label">RESEARCH</span>
-        <h2>Research Experience</h2>
-      </div>
+      <h2>Research Experience</h2>
 
       <div class="timeline">
-        <div class="tl-item current reveal">
+        <div class="tl-item current">
           <article class="card exp-card">
             <div>
               <div class="head">
-                <h3>SAINT Lab, Siebel School of Computing and Data Science</h3>
+                <h3>SAINT Lab · Siebel School of Computing and Data Science</h3>
                 <h4>Undergraduate Research Assistant · Champaign, IL</h4>
               </div>
               <span class="date current">Nov 2026 - Present</span>
-              <p>I work with Professor Mashfiqui Rabbi on digital twins for physical activity and diet. My current focus is preparing wearable data to study how activity changes over time.</p>
+              <p>I work with Professor Mashfiqui Rabbi on digital twins that model a person’s activity over time. One challenge is telling the difference between an hour with zero recorded steps and an hour with no readings.</p>
               <ul class="highlights">
-                <li>Used Fitbit data from the <strong>NIH All of Us Research Program</strong> (Registered Tier v9) to build an hourly step-count dataset covering <strong>362 participants</strong> and <strong>42,063 participant-days</strong> in a pilot cohort.</li>
-                <li>Built a <strong>PyTorch data loader</strong> that aligns steps, heart rate and sleep in 15-minute intervals across 100 days. It tracks missing readings separately from recorded zeros. I tested it on synthetic data.</li>
-                <li>Worked on an <strong>LLM food recommender</strong> that suggests nutritionally suitable alternatives.</li>
+                <li>In a pilot using Fitbit data from the <strong>NIH All of Us Research Program</strong> (v9), I calculated hourly step totals and tracked how many minutes had readings. The pilot covered <strong>362 participants</strong> and <strong>42,063 participant-days</strong>.</li>
+                <li>I built a PyTorch data loader that aligns step counts, heart rate, and minutes asleep in 15-minute intervals. Using <strong>synthetic data</strong>, I checked that it flagged missing readings separately from recorded zeros across 100-day windows.</li>
+                <li>For a separate nutrition project, I helped build a tool that uses a language model to suggest food substitutions. I assessed how well the suggestions met nutritional criteria.</li>
               </ul>
               <div class="tech-row">
-                <span class="tech">BigQuery</span><span class="tech">NumPy</span><span class="tech">PyTorch</span><span class="tech">Digital Twins</span><span class="tech">Recommender Systems</span>
+                <span class="tech">Python</span>
+                <span class="tech">BigQuery</span>
+                <span class="tech">NumPy</span>
+                <span class="tech">PyTorch</span>
               </div>
             </div>
-            <div class="logo-box"><img src="images/uiuc.png" alt="University of Illinois Urbana-Champaign" width="170" height="173" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/uiuc.png" alt="" width="170" height="173" loading="lazy" decoding="async" /></div>
           </article>
         </div>
       </div>
@@ -1110,38 +878,40 @@
 
     <!-- WORK -->
     <section id="work" class="block">
-      <div class="section-head reveal">
-        <span class="label">EXPERIENCE</span>
-        <h2>Work Experience</h2>
-      </div>
+      <h2>Work Experience</h2>
 
       <div class="timeline">
-        <div class="tl-item current reveal">
+        <div class="tl-item">
           <article class="card exp-card">
             <div>
               <div class="head">
                 <h3>cliexa</h3>
-                <h4>AI/ML Engineer Intern · Denver, CO, US</h4>
+                <h4>AI/ML Engineer Intern · Denver, CO</h4>
               </div>
-              <span class="date current">May 2026 - Aug 2026</span>
-              <p>AI/ML engineer shipping production LLM systems in digital health: an internal Azure market intelligence platform owned end to end, a LangGraph clinical documentation pipeline, and FastMCP integrations that expose EHR data and patient APIs to AI agents.</p>
+              <span class="date">May 2026 - Aug 2026</span>
+              <p>I built an internal tool to track industry news and research. I also worked on software that turns clinical visit transcripts into draft notes.</p>
               <ul class="highlights">
-                <li>Programmed and shipped an Azure <strong>market intelligence platform</strong> as <strong>sole engineer</strong> in <strong>two weeks</strong>, integrating <strong>24 sources</strong> through Azure Functions and PostgreSQL at approximately <strong>$40/month</strong>.</li>
-                <li>Architected a production <strong>LangGraph</strong> pipeline converting clinical transcripts into structured notes across <strong>36+ document types</strong>, integrating retrieval over clinical guidelines and parallel processing to reduce latency by <strong>45%</strong>.</li>
-                <li>Implemented LLM scoring for approximately <strong>360 items weekly</strong>, incorporating required citations, structured output validation, prompt injection defenses, and human review.</li>
-                <li>Developed a <strong>React/TypeScript</strong> dashboard with Entra ID authentication, a natural language copilot, and approved action workflows for Jira and HubSpot; added automated testing and visual regression checks.</li>
-                <li>Enhanced a <strong>.NET</strong> clinical agent platform with <strong>FastMCP</strong> integrations exposing EHR data and patient APIs to AI agents, supporting clinical workflows across four Azure environments.</li>
-                <li>Led client demos and translated clinical and product requirements into deployed AI features.</li>
+                <li>As the sole engineer on the market research tool, I shipped it in <strong>two weeks</strong>. Azure Functions collected articles, papers, and procurement notices from <strong>24 sources</strong> and stored them in PostgreSQL.</li>
+                <li>A language model prioritized about <strong>360 items a week</strong> for human review. I required citations for each assessment and built a React dashboard where users could approve follow-up actions in Jira and HubSpot.</li>
+                <li>For clinical documentation, I built a LangGraph workflow that retrieved relevant guidelines and drafted structured notes for <strong>36+ document types</strong>. It ran independent steps in parallel.</li>
+                <li>I added FastMCP tools to the team’s .NET platform so its AI agents could query electronic health record APIs.</li>
               </ul>
               <div class="tech-row">
-                <span class="tech">Python</span><span class="tech">.NET</span><span class="tech">Blazor</span><span class="tech">React / TypeScript</span><span class="tech">Claude / Anthropic</span><span class="tech">LangGraph</span><span class="tech">LangChain</span><span class="tech">FastAPI</span><span class="tech">MCP / FastMCP</span><span class="tech">RAG</span><span class="tech">LLMs</span><span class="tech">Azure</span><span class="tech">PostgreSQL</span><span class="tech">Kubernetes</span><span class="tech">Docker</span><span class="tech">Design Systems</span><span class="tech">Digital Health</span>
+                <span class="tech">Python</span>
+                <span class="tech">Azure Functions</span>
+                <span class="tech">PostgreSQL</span>
+                <span class="tech">React</span>
+                <span class="tech">TypeScript</span>
+                <span class="tech">LangGraph</span>
+                <span class="tech">.NET</span>
+                <span class="tech">FastMCP</span>
               </div>
             </div>
-            <div class="logo-box"><img src="images/cliexa.png" alt="cliexa" width="1080" height="465" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/cliexa.png" alt="" width="1080" height="465" loading="lazy" decoding="async" /></div>
           </article>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <article class="card exp-card">
             <div>
               <div class="head">
@@ -1149,21 +919,24 @@
                 <h4>AI/ML Engineer Intern · Istanbul, Turkey</h4>
               </div>
               <span class="date">Jun 2025 - Aug 2025</span>
-              <p>Built deep learning models for financial time series forecasting in PyTorch, engineering preprocessing and training pipelines on Azure ML and iterating across architectures, features, and training strategies to support the team's forecasting work.</p>
+              <p>I trained LSTM and GRU models in PyTorch to forecast financial time series.</p>
               <ul class="highlights">
-                <li>Designed and implemented <strong>LSTM</strong> and <strong>GRU</strong> models in PyTorch for financial time series forecasting, improving short-term prediction accuracy by <strong>15%</strong> using momentum, volatility, and rolling-window features.</li>
-                <li>Engineered Azure ML pipelines for data preprocessing, training, and evaluation, incorporating sliding window sampling, normalization, and reproducible experiment tracking.</li>
-                <li>Automated repetitive experimentation tasks with Python on Azure compute, accelerating iteration across LSTM, GRU, and attention architectures.</li>
+                <li>I calculated momentum and volatility from historical market data and used sliding windows to create training sequences.</li>
+                <li>To compare architectures, I automated data preparation, training, and evaluation in Azure Machine Learning and tracked the results of each run.</li>
               </ul>
               <div class="tech-row">
-                <span class="tech">Python</span><span class="tech">PyTorch</span><span class="tech">Azure ML</span><span class="tech">Pandas</span><span class="tech">NumPy</span>
+                <span class="tech">Python</span>
+                <span class="tech">PyTorch</span>
+                <span class="tech">Azure Machine Learning</span>
+                <span class="tech">pandas</span>
+                <span class="tech">NumPy</span>
               </div>
             </div>
-            <div class="logo-box"><img src="images/microsoft.png" alt="Microsoft" width="1024" height="1024" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/microsoft.png" alt="" width="1024" height="1024" loading="lazy" decoding="async" /></div>
           </article>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <article class="card exp-card">
             <div>
               <div class="head">
@@ -1171,38 +944,36 @@
                 <h4>Consultant Trainee · Istanbul, Turkey</h4>
               </div>
               <span class="date">Jul 2025 - Aug 2025</span>
-              <p>Consultant trainee in EY's FutureReady Data and Analytics program, structuring complex business problems from real client case studies and synthesizing findings into executive-ready recommendations backed by data.</p>
-              <ul class="highlights">
-                <li>Analyzed client case studies in EY's FutureReady <strong>Data and Analytics</strong> program, applying <strong>MECE decomposition</strong> and root cause analysis to structure complex business problems.</li>
-                <li>Applied hypothesis-driven frameworks to evaluate business issues and synthesized findings into executive-ready presentations supported by data.</li>
-              </ul>
+              <p>In EY’s FutureReady Data and Analytics program, I analyzed client case studies, tested possible explanations against the data, and presented recommendations.</p>
               <div class="tech-row">
-                <span class="tech">Data Analysis</span><span class="tech">Excel</span><span class="tech">PowerPoint</span><span class="tech">Consulting</span>
+                <span class="tech">Excel</span>
+                <span class="tech">PowerPoint</span>
               </div>
             </div>
-            <div class="logo-box"><img src="images/ey.png" alt="EY" width="400" height="420" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/ey.png" alt="" width="400" height="420" loading="lazy" decoding="async" /></div>
           </article>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <article class="card exp-card">
             <div>
               <div class="head">
                 <h3>Vestel Electronics</h3>
-                <h4>Software Engineering Intern · Izmir / Manisa, Turkey</h4>
+                <h4>Software Engineering Intern · Izmir and Manisa, Turkey</h4>
               </div>
               <span class="date">May 2024 - Jun 2024</span>
-              <p>Software engineering intern on the embedded TV software team, contributing to core module optimization, internal debugging tooling, and a data-driven retail expansion analysis.</p>
+              <p>I worked on embedded software for production TVs as part of a six-person engineering team.</p>
               <ul class="highlights">
-                <li>Optimized embedded TV software modules with a <strong>6-engineer team</strong>, hardening and stabilizing core application-layer components shipped across production device lines.</li>
-                <li>Built an internal tool to detect and compare image file changes in the TV codebase, increasing debugging efficiency by <strong>25%</strong>.</li>
-                <li>Designed a city-level retail expansion model over historical sales data to rank candidate regions for new store openings.</li>
+                <li>I built a debugging tool that identified changed image files in the TV codebase and let engineers compare versions.</li>
+                <li>In a separate retail project, I used historical sales data to rank cities for potential store openings.</li>
               </ul>
               <div class="tech-row">
-                <span class="tech">C</span><span class="tech">Embedded</span><span class="tech">Linux</span><span class="tech">Debugging</span>
+                <span class="tech">C</span>
+                <span class="tech">Linux</span>
+                <span class="tech">Embedded Systems</span>
               </div>
             </div>
-            <div class="logo-box"><img src="images/vestel.png" alt="Vestel" width="866" height="650" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/vestel.png" alt="" width="866" height="650" loading="lazy" decoding="async" /></div>
           </article>
         </div>
       </div>
@@ -1210,35 +981,27 @@
 
     <!-- LEADERSHIP -->
     <section id="leadership" class="block">
-      <div class="section-head reveal">
-        <span class="label">LEADERSHIP</span>
-        <h2>Leadership and Service</h2>
-      </div>
+      <h2>Leadership and Service</h2>
 
       <div class="timeline">
-        <div class="tl-item reveal">
+        <div class="tl-item current">
           <article class="card exp-card">
             <div>
               <div class="head">
-                <h3>IEEE-Eta Kappa Nu (HKN) Honor Society</h3>
+                <h3>IEEE-Eta Kappa Nu (HKN)</h3>
                 <h4>Student Services Committee Member · Champaign, IL</h4>
               </div>
-              <span class="date">Jan 2025 - Present</span>
-              <p>Organize and lead review sessions across computing, electronics, analog signal processing, and systems programming, supporting large cohorts of students through exam preparation and mastery of core engineering concepts. Coordinate teaching materials, plan session flow, and refine delivery to improve clarity, pacing, and learning outcomes for every cohort.</p>
-              <ul class="highlights">
-                <li>Led review sessions across Computing, Electronics, Analog Signal Processing, and Computer Systems &amp; Programming, supporting <strong>500+ students</strong> with exam readiness and course performance.</li>
-                <li>Coordinate teaching materials and plan session flow to maximize learning outcomes.</li>
-                <li>Refine delivery cohort over cohort to improve clarity and pacing.</li>
-              </ul>
+              <span class="date current">Jan 2025 - Present</span>
+              <p>I’ve led exam review sessions for <strong>500+ students</strong> in computing, electronics, analog signal processing, and systems programming. I coordinate the teaching materials and plan each session with the committee.</p>
             </div>
             <div class="exp-logos">
-              <div class="logo-box"><img src="images/ieee.png" alt="IEEE" width="300" height="168" loading="lazy" decoding="async" /></div>
-              <div class="logo-box"><img src="images/hkn.png" alt="HKN" width="160" height="260" loading="lazy" decoding="async" /></div>
+              <div class="logo-box"><img src="images/ieee.png" alt="" width="300" height="168" loading="lazy" decoding="async" /></div>
+              <div class="logo-box"><img src="images/hkn.png" alt="" width="160" height="260" loading="lazy" decoding="async" /></div>
             </div>
           </article>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <article class="card exp-card">
             <div>
               <div class="head">
@@ -1246,32 +1009,23 @@
                 <h4>Scholar · Kansas City, MO</h4>
               </div>
               <span class="date">Jan 2024</span>
-              <p>Completed an intensive leadership and communication program focused on public speaking, confidence building, and team collaboration. Earned the Highest Award of Achievement in recognition of consistent performance and sustained engagement throughout the program.</p>
-              <ul class="highlights">
-                <li>Earned the <strong>Highest Award of Achievement</strong> through intensive leadership and communication training across interactive classes, group activities, and presentations.</li>
-                <li>Trained in public speaking, confidence building, and team collaboration.</li>
-              </ul>
+              <p>I practiced public speaking and team communication through group exercises and presentations, earning the program’s <strong>Highest Award of Achievement</strong>.</p>
             </div>
-            <div class="logo-box"><img src="images/dale.png" alt="Dale Carnegie" width="256" height="170" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/dale.png" alt="" width="256" height="170" loading="lazy" decoding="async" /></div>
           </article>
         </div>
 
-        <div class="tl-item reveal">
+        <div class="tl-item">
           <article class="card exp-card">
             <div>
               <div class="head">
-                <h3>Education Volunteers Foundation of Turkey (TEGV)</h3>
+                <h3>Educational Volunteers Foundation of Turkey (TEGV)</h3>
                 <h4>Volunteer · Istanbul, Turkey</h4>
               </div>
               <span class="date">Feb 2023 - May 2023</span>
-              <p>Taught mathematics and English to elementary school students through structured activities and small-group instruction. Built an engaging and supportive learning environment for every session, while developing strong mentorship, classroom communication, and leadership skills.</p>
-              <ul class="highlights">
-                <li>Taught mathematics and English to elementary school students.</li>
-                <li>Designed structured activities and small-group instruction sessions.</li>
-                <li>Developed mentorship, classroom communication, and leadership skills.</li>
-              </ul>
+              <p>I designed small-group activities and taught math and English to elementary school students.</p>
             </div>
-            <div class="logo-box"><img src="images/tegv.png" alt="TEGV" width="225" height="225" loading="lazy" decoding="async" /></div>
+            <div class="logo-box"><img src="images/tegv.png" alt="" width="225" height="225" loading="lazy" decoding="async" /></div>
           </article>
         </div>
       </div>
@@ -1279,217 +1033,130 @@
 
     <!-- HONORS -->
     <section id="honors" class="block">
-      <div class="section-head reveal">
-        <span class="label">HONORS &amp; CERTIFICATIONS</span>
-        <h2>Honors, Awards, and Certifications</h2>
-        <p>Recognitions earned across academic, professional, and leadership pursuits.</p>
-      </div>
+      <h2>Honors and Certifications</h2>
 
       <div class="honors-grid">
-        <article class="card honor-card reveal">
-          <div class="icon"><img src="images/mckinsey.png" alt="McKinsey" style="max-width: 100%; max-height: 100%; object-fit: contain;" width="820" height="268" loading="lazy" decoding="async" /></div>
+        <article class="card honor-card">
+          <div class="icon"><img src="images/mckinsey.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;" width="820" height="268" loading="lazy" decoding="async" /></div>
           <h3>McKinsey Forward Program</h3>
-          <span class="org">McKinsey &amp; Company · 2026</span>
-          <p>Completed McKinsey.org's Forward online learning program, developing the McKinsey problem-solving approach, influential communication, adaptable and resilient mindsets, and a foundational digital toolkit.</p>
+          <span class="org">McKinsey.org · 2026</span>
+          <p>I practiced analyzing business problems and presenting recommendations in this online program.</p>
         </article>
 
-        <article class="card honor-card reveal">
-          <div class="icon"><img src="images/safe_logo.png" alt="SAFe" style="max-width: 100%; max-height: 100%; object-fit: contain;" width="600" height="600" loading="lazy" decoding="async" /></div>
+        <article class="card honor-card">
+          <div class="icon"><img src="images/safe_logo.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;" width="600" height="600" loading="lazy" decoding="async" /></div>
           <h3>AI-Empowered SAFe® Product Owner / Product Manager</h3>
           <span class="org">Scaled Agile · 2026</span>
-          <p>Certified in the Scaled Agile Framework (SAFe®) for product ownership and product management, with focus on AI-empowered product development practices.</p>
+          <p>Certification in product ownership and product management within the Scaled Agile Framework.</p>
         </article>
 
-        <article class="card honor-card reveal">
+        <article class="card honor-card">
           <div class="icon"><i class="fa-solid fa-language" aria-hidden="true"></i></div>
-          <h3>DALF C1 · Advanced French Proficiency</h3>
-          <span class="org">France Education International</span>
-          <p>Diplôme Approfondi de Langue Française, Level C1: certified advanced and independent proficiency in French (oral and written).</p>
+          <h3>DALF C1</h3>
+          <span class="org">France Éducation international</span>
+          <p>Advanced French language diploma covering listening, reading, speaking, and writing.</p>
         </article>
 
-        <article class="card honor-card reveal">
+        <article class="card honor-card">
           <div class="icon"><i class="fa-solid fa-award" aria-hidden="true"></i></div>
-          <h3>Grainger Engineering Honors</h3>
-          <span class="org">UIUC · 2023 - Present</span>
-          <p>Honors recognition at the Grainger College of Engineering for sustained academic performance.</p>
+          <h3>James Scholar Honors</h3>
+          <span class="org">Grainger College of Engineering</span>
+          <p>Member of the engineering honors program at the University of Illinois Urbana-Champaign.</p>
         </article>
 
-        <article class="card honor-card reveal">
+        <article class="card honor-card">
           <div class="icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
           <h3>AP Scholar with Distinction</h3>
           <span class="org">College Board · 2023</span>
-          <p>Recognition for exceptional performance across multiple Advanced Placement exams.</p>
+          <p>Awarded for high scores across multiple Advanced Placement exams.</p>
         </article>
 
-        <article class="card honor-card reveal">
-          <div class="icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
-          <h3>Highest Award of Achievement</h3>
-          <span class="org">Dale Carnegie · 2024</span>
-          <p>Top recognition awarded by the Dale Carnegie leadership and communication program.</p>
-        </article>
-
-        <article class="card honor-card reveal">
+        <article class="card honor-card">
           <div class="icon"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
-          <h3>Saint Joseph Honor Board</h3>
-          <span class="org">Saint Joseph High School</span>
-          <p>Placement on the school's Honor Board for consistent academic excellence.</p>
-        </article>
-
-        <article class="card honor-card reveal">
-          <div class="icon"><i class="fa-solid fa-flag" aria-hidden="true"></i></div>
-          <h3>National Academic Competitions</h3>
-          <span class="org">Turkey · Various</span>
-          <p>Represented the school in national-level academic and mathematics competitions.</p>
-        </article>
-
-        <article class="card honor-card reveal">
-          <div class="icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
-          <h3>Elected Class President</h3>
-          <span class="org">Saint Joseph High School</span>
-          <p>Elected to lead the class, alongside serving as Vice President of the English Model United Nations Club.</p>
+          <h3>Honor Board</h3>
+          <span class="org">Saint-Joseph Private French High School</span>
+          <p>Recognized for academic achievement at Saint-Joseph in Istanbul.</p>
         </article>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills" class="block">
-      <div class="section-head reveal">
-        <span class="label">SKILLS</span>
-        <h2>Technical Skills</h2>
-      </div>
+      <h2>Skills and Languages</h2>
 
       <div class="skill-grid">
-        <article class="card skill-group reveal">
-          <h3>// Languages and Frameworks</h3>
+        <article class="card skill-group">
+          <h3>Programming</h3>
           <div class="chips">
             <span class="chip">Python</span>
             <span class="chip">C</span>
             <span class="chip">C++</span>
             <span class="chip">Java</span>
-            <span class="chip">RISC-V Assembly</span>
             <span class="chip">SQL</span>
             <span class="chip">TypeScript</span>
             <span class="chip">JavaScript</span>
+            <span class="chip">RISC-V assembly</span>
+          </div>
+        </article>
+
+        <article class="card skill-group">
+          <h3>Machine learning and data</h3>
+          <div class="chips">
             <span class="chip">PyTorch</span>
-            <span class="chip">TensorFlow</span>
             <span class="chip">scikit-learn</span>
-            <span class="chip">Pandas</span>
+            <span class="chip">TensorFlow</span>
             <span class="chip">NumPy</span>
-            <span class="chip">Matplotlib</span>
+            <span class="chip">pandas</span>
+            <span class="chip">BigQuery</span>
+            <span class="chip">LangGraph</span>
+            <span class="chip">Azure ML</span>
+          </div>
+        </article>
+
+        <article class="card skill-group">
+          <h3>Web and backend</h3>
+          <div class="chips">
             <span class="chip">React</span>
             <span class="chip">Node.js</span>
-          </div>
-        </article>
-
-        <article class="card skill-group reveal">
-          <h3>// Systems and Core CS</h3>
-          <div class="chips">
-            <span class="chip">Operating Systems</span>
-            <span class="chip">Kernel Development</span>
-            <span class="chip">Device Drivers</span>
-            <span class="chip">Interrupt Handling</span>
-            <span class="chip">Virtual Memory and Paging</span>
-            <span class="chip">System Calls</span>
-            <span class="chip">File Systems</span>
-            <span class="chip">Multitasking and Scheduling</span>
-            <span class="chip">Linux Internals</span>
-            <span class="chip">Low-Level Debugging</span>
-            <span class="chip">Data Structures</span>
-            <span class="chip">Algorithms</span>
-            <span class="chip">Database Systems</span>
-            <span class="chip">Computer Architecture</span>
-          </div>
-        </article>
-
-        <article class="card skill-group reveal">
-          <h3>// AI and Machine Learning</h3>
-          <div class="chips">
-            <span class="chip">LLM Systems</span>
-            <span class="chip">LangGraph</span>
-            <span class="chip">LangChain</span>
-            <span class="chip">RAG and Vector Retrieval</span>
-            <span class="chip">MCP / FastMCP</span>
-            <span class="chip">AI Agent Orchestration</span>
-            <span class="chip">LLM Evaluation and Grounding</span>
-            <span class="chip">Prompt Engineering</span>
-            <span class="chip">Deep Learning</span>
-            <span class="chip">LSTM and GRU</span>
-            <span class="chip">Time Series Forecasting</span>
-            <span class="chip">Neural Networks</span>
-            <span class="chip">Model Training and Evaluation</span>
-            <span class="chip">Data Pipelines</span>
-            <span class="chip">Feature Engineering</span>
-            <span class="chip">Data Cleaning and Normalization</span>
-            <span class="chip">Statistical Analysis</span>
-          </div>
-        </article>
-
-        <article class="card skill-group reveal">
-          <h3>// Cloud and Backend</h3>
-          <div class="chips">
-            <span class="chip">Microsoft Azure</span>
-            <span class="chip">Azure Functions</span>
-            <span class="chip">Azure App Service</span>
-            <span class="chip">Azure ML</span>
             <span class="chip">.NET</span>
             <span class="chip">FastAPI</span>
-            <span class="chip">Node.js</span>
+            <span class="chip">FastMCP</span>
             <span class="chip">PostgreSQL</span>
-            <span class="chip">Docker</span>
-            <span class="chip">Kubernetes</span>
-            <span class="chip">ArgoCD</span>
-            <span class="chip">CI/CD</span>
-            <span class="chip">Event-Driven Architecture</span>
-            <span class="chip">REST APIs</span>
+            <span class="chip">Azure Functions</span>
           </div>
         </article>
 
-        <article class="card skill-group reveal">
-          <h3>// Hardware and Embedded</h3>
+        <article class="card skill-group">
+          <h3>Systems and hardware</h3>
           <div class="chips">
-            <span class="chip">Digital Systems Design</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Embedded C</span>
             <span class="chip">Verilog</span>
             <span class="chip">SystemVerilog</span>
-            <span class="chip">FPGA Prototyping</span>
-            <span class="chip">Xilinx Vivado</span>
-            <span class="chip">Microprocessor Design</span>
-            <span class="chip">SoC Design</span>
-            <span class="chip">Circuit Analysis</span>
-            <span class="chip">Analog Signal Processing</span>
-            <span class="chip">Embedded Systems</span>
+            <span class="chip">FPGA prototyping</span>
+            <span class="chip">Vivado</span>
           </div>
         </article>
 
-        <article class="card skill-group reveal">
-          <h3>// Tools and Workflow</h3>
+        <article class="card skill-group">
+          <h3>Development tools</h3>
           <div class="chips">
-            <span class="chip">Git and GitHub</span>
+            <span class="chip">Git</span>
             <span class="chip">GitHub Actions</span>
-            <span class="chip">Linux</span>
-            <span class="chip">Bash</span>
+            <span class="chip">Docker</span>
+            <span class="chip">Kubernetes</span>
             <span class="chip">GDB</span>
+            <span class="chip">Bash</span>
             <span class="chip">Jupyter</span>
-            <span class="chip">VS Code</span>
-            <span class="chip">Claude Code</span>
-            <span class="chip">Anthropic Claude</span>
-            <span class="chip">Microsoft Azure</span>
-            <span class="chip">Azure ML</span>
-            <span class="chip">JIRA</span>
-            <span class="chip">Confluence</span>
-            <span class="chip">Atlassian Suite</span>
-            <span class="chip">Slack</span>
-            <span class="chip">Notion</span>
-            <span class="chip">Excel</span>
-            <span class="chip">PowerPoint</span>
           </div>
         </article>
 
-        <article class="card skill-group reveal">
-          <h3>// Spoken Languages</h3>
+        <article class="card skill-group">
+          <h3>Spoken languages</h3>
           <div class="chips">
             <span class="chip">English · Native</span>
-            <span class="chip">French · Fluent (DALF C1)</span>
             <span class="chip">Turkish · Native</span>
+            <span class="chip">French · DALF C1</span>
           </div>
         </article>
       </div>
@@ -1500,19 +1167,19 @@
   <!-- FOOTER -->
   <footer id="contact" class="foot">
     <div class="wrapper">
-      <div class="foot-grid reveal">
+      <div class="foot-grid">
         <div>
-          <h2>Let's connect.</h2>
-          <p>Open to 2027 new grad roles in software, AI, machine learning, and systems. Always happy to chat about engineering, new ideas, or potential collaborations.</p>
+          <h2>Get in touch</h2>
+          <p>I’m looking for full-time software engineering and machine learning roles starting in 2027. Reach me at <a href="mailto:selimmamak1@gmail.com">selimmamak1@gmail.com</a>.</p>
         </div>
         <div class="social-icons">
           <a href="https://github.com/selimmamak" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
           <a href="https://www.linkedin.com/in/selim-mamak/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
           <a href="mailto:selimmamak1@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-          <a href="assets/Selim-Mamak-Resume.pdf?v=20261029" target="_blank" rel="noopener" aria-label="Resume"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a>
+          <a href="assets/Selim-Mamak-Resume.pdf?v=c5cc3ab3" target="_blank" rel="noopener" aria-label="View résumé"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a>
         </div>
       </div>
-      <p class="copyright">&copy; <span id="year"></span> Selim Mamak · Designed and built from scratch.</p>
+      <p class="copyright">&copy; <span id="year"></span> Selim Mamak</p>
     </div>
   </footer>
 
@@ -1520,148 +1187,6 @@
   <button class="to-top" id="toTop" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
   <script>
-    // ===== Hero load sequence =====
-    (function () {
-      const start = () => requestAnimationFrame(() =>
-        requestAnimationFrame(() => document.body.classList.add('loaded')));
-      if (document.readyState === 'complete') start();
-      else window.addEventListener('load', start, { once: true });
-      setTimeout(() => document.body.classList.add('loaded'), 1200); // fallback
-    })();
-
-    // ===== Scroll reveal (staggered per section) =====
-    (function () {
-      const els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('visible'));
-        return;
-      }
-      // Stagger each reveal by its order within its own section.
-      document.querySelectorAll('main > section, footer.foot').forEach(sec => {
-        sec.querySelectorAll('.reveal').forEach((el, i) => {
-          el.style.transitionDelay = Math.min(i * 0.07, 0.42) + 's';
-        });
-      });
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-      els.forEach(el => io.observe(el));
-      setTimeout(() => { els.forEach(el => el.classList.add('visible')); }, 1800);
-    })();
-
-    // ===== Folio parallax (subtle depth on section numbers) =====
-    (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const secs = Array.prototype.slice.call(document.querySelectorAll('section.block[data-num]'));
-      if (!secs.length) return;
-      let ticking = false;
-      function update() {
-        const vh = window.innerHeight;
-        secs.forEach(s => {
-          const r = s.getBoundingClientRect();
-          const prog = (r.top + r.height / 2 - vh / 2) / vh; // ~ -1 (below) .. 1 (above)
-          s.style.setProperty('--py', (prog * -40).toFixed(1) + 'px');
-        });
-        ticking = false;
-      }
-      window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
-      }, { passive: true });
-      window.addEventListener('resize', update, { passive: true });
-      update();
-    })();
-
-    // ===== Live "Now" status =====
-    (function () {
-      const txt = document.getElementById('nowRotate');
-      const ico = document.getElementById('nowIcon');
-      if (!txt || !ico) return;
-      const items = [
-        { icon: 'fa-code',               text: 'building intelligent systems' },
-        { icon: 'fa-brain',              text: 'training deep learning models' },
-        { icon: 'fa-chart-line',         text: 'forecasting time series with LSTMs' },
-        { icon: 'fa-terminal',           text: 'exploring operating systems and kernels' },
-        { icon: 'fa-laptop-code',        text: 'writing systems software in C' },
-        { icon: 'fa-microchip',          text: 'designing digital systems on FPGAs' },
-        { icon: 'fa-pen-ruler',          text: 'designing in Verilog and SystemVerilog' },
-        { icon: 'fa-database',           text: 'querying and modeling data' },
-        { icon: 'fa-circle-nodes',       text: 'building data pipelines' },
-        { icon: 'fa-gears',              text: 'tuning model architectures' },
-        { icon: 'fa-bolt',               text: 'optimizing low level performance' },
-        { icon: 'fa-wave-square',        text: 'working on signal processing' },
-        { icon: 'fa-tower-broadcast',    text: 'working on embedded systems' },
-        { icon: 'fa-memory',             text: 'chasing memory leaks in C' },
-        { icon: 'fa-code-compare',       text: 'arguing with the compiler' },
-        { icon: 'fa-diagram-project',    text: 'thinking in pointers and structs' },
-        { icon: 'fa-code-merge',         text: 'praying the code compiles' },
-        { icon: 'fa-bug-slash',          text: 'hunting segfaults at 2 am' },
-        { icon: 'fa-chart-pie',          text: 'thinking in MECE frameworks' },
-        { icon: 'fa-briefcase',          text: 'working through consulting cases' },
-        { icon: 'fa-chalkboard',         text: 'turning analysis into executive-ready decks' },
-        { icon: 'fa-coins',              text: 'modeling financial markets' },
-        { icon: 'fa-arrow-trend-up',     text: 'looking for patterns in market data' },
-        { icon: 'fa-building-columns',   text: 'studying capital markets' },
-        { icon: 'fa-scale-balanced',     text: 'weighing strategy tradeoffs' },
-        { icon: 'fa-graduation-cap',     text: 'grinding at Grainger' },
-        { icon: 'fa-mug-hot',            text: 'caffeinated and curious' },
-        { icon: 'fa-mug-saucer',         text: 'powered by espresso' },
-        { icon: 'fa-coffee',             text: 'on coffee number three' },
-        { icon: 'fa-keyboard',           text: 'writing prompts for my prompts' },
-        { icon: 'fa-magnifying-glass',   text: 'fact-checking GPT with Claude' },
-        { icon: 'fa-arrows-spin',        text: 'ragdolling between RAG implementations' },
-        { icon: 'fa-stopwatch',          text: 'rate-limited at 2 am' },
-        { icon: 'fa-bug',                text: "asking Claude to debug Claude's code" },
-        { icon: 'fa-server',             text: 'building MCP servers to manage my MCP servers' },
-      ];
-      let idx = 0, ch = 0, deleting = false;
-      const recent = [0];
-      const MAX_RECENT = Math.min(30, items.length - 1);
-
-      function setIcon(name) {
-        ico.classList.add('swap');
-        setTimeout(() => {
-          ico.innerHTML = '<i class="fa-solid ' + name + '" aria-hidden="true"></i>';
-          ico.classList.remove('swap');
-        }, 220);
-      }
-      setIcon(items[0].icon);
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        txt.textContent = items[0].text;
-        return;
-      }
-
-      function tick() {
-        const word = items[idx].text;
-        if (!deleting) {
-          ch++;
-          txt.textContent = word.slice(0, ch);
-          if (ch === word.length) { deleting = true; setTimeout(tick, 2400); return; }
-        } else {
-          ch--;
-          txt.textContent = word.slice(0, ch);
-          if (ch === 0) {
-            deleting = false;
-            let next;
-            do { next = Math.floor(Math.random() * items.length); } while (recent.includes(next));
-            recent.push(next);
-            if (recent.length > MAX_RECENT) recent.shift();
-            idx = next;
-            setIcon(items[idx].icon);
-            setTimeout(tick, 400);
-            return;
-          }
-        }
-        setTimeout(tick, deleting ? 22 : 48);
-      }
-      setTimeout(tick, 700);
-    })();
-
     // ===== Card mouse spotlight =====
     (function () {
       if (!window.matchMedia('(hover: hover)').matches) return;
@@ -1674,66 +1199,67 @@
       });
     })();
 
-    // ===== Active nav highlight =====
-    (function () {
-      const links = document.querySelectorAll('.navlinks a');
-      const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            const id = '#' + e.target.id;
-            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
-          }
-        });
-      }, { rootMargin: '-40% 0px -55% 0px' });
-      sections.forEach(s => io.observe(s));
-    })();
+    const topbar = document.querySelector('.topbar');
+    const menu = topbar.querySelector('.menu-toggle');
+    const links = [...topbar.querySelectorAll('.navlinks a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const progress = document.getElementById('navProgress');
+    const toTop = document.getElementById('toTop');
 
-    // ===== Mouse glow =====
-    (function () {
-      const glow = document.getElementById('mouseGlow');
-      if (!window.matchMedia('(hover: hover)').matches) return;
-      let tx = 0, ty = 0, rx = 0, ry = 0;
-      window.addEventListener('mousemove', (e) => {
-        tx = e.clientX; ty = e.clientY;
-        glow.style.opacity = '0.5';
-      });
-      window.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
-      function loop() {
-        rx += (tx - rx) * 0.08;
-        ry += (ty - ry) * 0.08;
-        glow.style.left = rx + 'px';
-        glow.style.top = ry + 'px';
-        requestAnimationFrame(loop);
+    function closeMenu() {
+      menu.setAttribute('aria-expanded', 'false');
+    }
+
+    menu.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+    });
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menu.focus();
       }
-      loop();
-    })();
+    });
+    document.addEventListener('focusin', event => {
+      if (!topbar.contains(event.target)) closeMenu();
+    });
+    topbar.classList.add('compact');
 
-    // ===== Scroll to top =====
-    (function () {
-      const btn = document.getElementById('toTop');
-      window.addEventListener('scroll', () => {
-        btn.classList.toggle('visible', window.scrollY > 600);
+    function updateNavigation() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const atBottom = maxScroll > 0 && window.scrollY >= maxScroll - 2;
+      const marker = topbar.offsetHeight + 80;
+      let current = -1;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= marker) current = index;
       });
-      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    })();
-
-    // ===== Nav scroll-progress bar =====
-    (function () {
-      const bar = document.getElementById('navProgress');
-      if (!bar) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function update() {
-        const h = document.documentElement;
-        const scrolled = h.scrollTop || document.body.scrollTop;
-        const max = (h.scrollHeight - h.clientHeight) || 1;
-        const pct = Math.min(100, Math.max(0, (scrolled / max) * 100));
-        bar.style.width = pct + '%';
+      if (atBottom) {
+        // On tall screens, multiple links can land at the end of the page.
+        const target = links.findIndex(link => link.hash === location.hash);
+        const targetAtEnd = target >= 0 && sections[target].getBoundingClientRect().top >= topbar.offsetHeight - 2;
+        current = targetAtEnd ? target : sections.length - 1;
       }
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    })();
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      const percent = maxScroll > 0 ? 100 * window.scrollY / maxScroll : 0;
+      progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
+      toTop.classList.toggle('visible', window.scrollY > 600);
+    }
+
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    window.addEventListener('load', updateNavigation);
+    window.addEventListener('hashchange', updateNavigation);
+    document.querySelector('.courses').addEventListener('toggle', updateNavigation);
+    toTop.addEventListener('click', () => {
+      document.querySelector('.brand').focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    });
+    updateNavigation();
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
